@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NOOB HACKER BD | প্রিমিয়াম পরিষেবা - সাময়িক বন্ধ</title>
+  <!-- প্রিমিয়াম ফন্ট ও আইকন -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* প্রিমিয়াম সফট গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড + বিগ মুভমেন্ট */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 20%, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 80%),
+                  radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.06) 0%, transparent 70%);
+      z-index: 0;
+    }
+
+    /* অরিগিনাল প্রিমিয়াম ডিজাইন - সফট ব্লার এলিমেন্ট */
+    .ambient-light {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(99,102,241,0.2), rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+      top: -300px;
+      right: -200px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .ambient-light-2 {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(236,72,153,0.15), rgba(255,255,255,0) 70%);
+      filter: blur(90px);
+      bottom: -250px;
+      left: -150px;
+      z-index: 0;
+    }
+
+    /* মূল কার্ড - প্রিমিয়াম এলিগ্যান্ট গ্লাস */
+    .premium-card {
+      position: relative;
+      z-index: 10;
+      max-width: 880px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 48px;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.6) inset,
+        0 0 0 1px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.4s;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 35px 55px -15px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255,255,255,0.8) inset;
+    }
+
+    /* কন্টেন্ট প্যাডিং */
+    .card-inner {
+      padding: 3rem 3rem 3rem;
+    }
+
+    /* হেডার সেকশন */
+    .badge-premium {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef2ff;
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4f46e5;
+      letter-spacing: 0.3px;
+      margin-bottom: 1.8rem;
+      border: 1px solid rgba(79, 70, 229, 0.15);
+    }
+    .badge-premium i {
+      font-size: 0.8rem;
+    }
+
+    .main-icon {
+      background: linear-gradient(145deg, #ffffff, #f5f3ff);
+      width: 88px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 32px;
+      box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0,0,0,0.02);
+      margin-bottom: 1.8rem;
+    }
+    .main-icon i {
+      font-size: 3.2rem;
+      color: #4f46e5;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f172a, #334155);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .owner-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #4b5563;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .owner-name-highlight {
+      font-weight: 700;
+      background: #f1f5f9;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #0f172a;
+      letter-spacing: 0.2px;
+    }
+    .owner-name-highlight i {
+      margin-right: 6px;
+      color: #4f46e5;
+    }
+
+    .message-premium {
+      font-size: 1.1rem;
+      line-height: 1.55;
+      color: #1e293b;
+      margin: 1.4rem 0 1rem;
+      font-weight: 500;
+      background: #f8fafc;
+      padding: 1.2rem 1.5rem;
+      border-radius: 28px;
+      border: 1px solid #eef2ff;
+    }
+
+    .highlight-premium {
+      background: linear-gradient(120deg, #e0e7ff, #fae8ff);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #4338ca;
+    }
+
+    /* কন্টাক্ট গ্রুপ প্রিমিয়াম স্টাইল */
+    .contact-premium {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.2rem 1.6rem;
+      margin: 1.8rem 0;
+      border: 1px solid #e9eef3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .contact-label {
+      font-weight: 600;
+      color: #334155;
+      font-size: 0.9rem;
+    }
+    .telegram-badge {
+      background: #eef2ff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-family: monospace;
+      font-weight: 600;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+    .telegram-badge i {
+      color: #0891b2;
+      font-size: 1rem;
+    }
+    .group-badge {
+      background: linear-gradient(135deg, #f1f5f9, #ffffff);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+    }
+    .group-badge i {
+      color: #ec489a;
+      margin-right: 6px;
+    }
+
+    /* ডিভাইডার */
+    .divider-premium {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      border-radius: 4px;
+      margin: 1rem 0 1.5rem 0;
+    }
+
+    .return-premium {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 1rem 1.4rem;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #3f3f46;
+      margin: 1.4rem 0 0.8rem;
+    }
+    .return-premium i {
+      color: #f59e0b;
+      margin-right: 6px;
+    }
+
+    .footer-premium {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eef2ff;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+    .footer-premium span i {
+      margin-right: 5px;
+      color: #6366f1;
+    }
+
+    /* সার্ভিস স্ট্যাটাস ইনডিকেটর */
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #f97316;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(249,115,22,0.3);
+      margin-right: 6px;
+      animation: subtlePulse 1.5s infinite;
+    }
+    @keyframes subtlePulse {
+      0% { opacity: 0.5; transform: scale(0.8);}
+      100% { opacity: 1; transform: scale(1.2);}
+    }
+
+    /* রেস্পন্সিভ */
+    @media (max-width: 650px) {
+      body {
+        padding: 1.2rem;
+      }
+      .card-inner {
+        padding: 1.8rem 1.5rem;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .contact-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .message-premium {
+        font-size: 0.95rem;
+        padding: 1rem;
+      }
+    }
+
+    /* প্রিমিয়াম বাটন ভিব */
+    .grace-note {
+      font-size: 0.75rem;
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #94a3b8;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-light"></div>
+  <div class="ambient-light-2"></div>
+
+  <div class="premium-card">
+    <div class="card-inner">
+      
+      <!-- প্রিমিয়াম ব্যাজ -->
+      <div class="badge-premium">
+        <i class="fas fa-shield-alt"></i> status: maintenance
+        <span class="status-dot" style="margin-left: 6px;"></span>
+      </div>
+
+      <!-- প্রিমিয়াম আইকন - টুলস আপডেট থিম -->
+      <div class="main-icon">
+        <i class="fas fa-cloud-upload-alt"></i>
+      </div>
+
+      <!-- হেডিং এবং ওনার -->
+      <h1>আমরা আপগ্রেড করছি</h1>
+      <div class="owner-title">
+        <span class="owner-name-highlight"><i class="fas fa-terminal"></i> OWNER: NOOBXVAU</span>
+        <span style="color:#64748b;">|</span>
+        <span><i class="fab fa-telegram"></i> @noobxvau</span>
+      </div>
+      
+      <!-- মূল মেসেজ  প্রফেশনাল -->
+      <div class="message-premium">
+        <i class="fas fa-cogs" style="color:#4f46e5; margin-right: 8px;"></i> 
+        আমাদের সার্ভিস ও প্ল্যাটফর্মে নিয়মিত রক্ষণাবেক্ষণ চলছে। পুরো সিস্টেমকে আরও ফাস্ট, সিকিউর ও প্রিমিয়াম টুলস দিয়ে সাজানো হচ্ছে।
+        <br><span class="highlight-premium">সম্পূর্ণ সুখ ও স্বাচ্ছন্দ্যে আমরা পুনরায় চালু করব</span> — অপেক্ষা আপনার মূল্যবান সময়ের জন্য ধন্যবাদ।
+      </div>
+
+      <!-- কন্টাক্ট এবং গ্রুপ (ওনারের তথ্য সমেত) প্রিমিয়াম ইউআই -->
+      <div class="contact-premium">
+        <div class="contact-row">
+          <div class="contact-label"><i class="fas fa-headset"></i> অফিসিয়াল কন্টাক্ট :</div>
+          <div class="telegram-badge"><i class="fab fa-telegram-plane"></i> @noobxvau</div>
+        </div>
+        <div class="contact-row" style="margin-top: 12px;">
+          <div class="contact-label"><i class="fas fa-users"></i> কমিউনিটি গ্রুপ :</div>
+          <div class="group-badge"><i class="fab fa-hackerrank"></i> NOOB HACKER BD</div>
+        </div>
+        <div style="font-size: 0.7rem; color:#6c757d; margin-top: 12px; letter-spacing: 0.2px;">
+          <i class="fas fa-info-circle"></i> টেলিগ্রামে যোগাযোগ করুন লেটেস্ট আপডেটের জন্য
+        </div>
+      </div>
+      
+      <div class="divider-premium"></div>
+
+      <!-- আনুষ্ঠানিক প্রত্যাবর্তন ঘোষণা -->
+      <div class="return-premium">
+        <i class="fas fa-chart-line"></i> <strong>প্রত্যাবর্তনের প্রতিশ্রুতি:</strong> “আমরা খুব শীঘ্রই নতুন ফিচার, প্রিমিয়াম টুলস ও আরও স্থিতিশীল আর্কিটেকচার নিয়ে ফিরছি। আপনার ধৈর্য ও সমর্থন আমাদের শক্তি।”
+      </div>
+
+      <!-- ফুটার: প্রিমিয়াম ও ইনফো -->
+      <div class="footer-premium">
+        <span><i class="far fa-clock"></i> ইস্প্রেটেড রিজিউম: শিগগিরই</span>
+        <span><i class="fas fa-gem"></i> প্রিমিয়াম কোয়ালিটি আপডেট</span>
+        <span><i class="fas fa-smile"></i> নোড হ্যাকার বিডি ফ্যামিলি</span>
+      </div>
+      <div class="grace-note">
+        <i class="fas fa-laptop-code"></i> maintained with dedication — we'll be back happier & stronger
+      </div>
+    </div>
+  </div>
+</body>
+        </html>
